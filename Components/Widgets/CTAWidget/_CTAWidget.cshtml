@@ -1,0 +1,47 @@
+﻿@model DancingGoat.Components.Widgets.CTAWidget.CTAWidgetViewModel
+
+<div class="cta-widget cta-widget--@Model.Style">
+
+    @if (!string.IsNullOrEmpty(Model.ImageUrl))
+    {
+        <div class="cta-widget__image">
+            <img src="@Model.ImageUrl" alt="@Model.Heading" />
+        </div>
+    }
+
+    <div class="cta-widget__content">
+
+        @if (!string.IsNullOrEmpty(Model.Heading))
+        {
+            <h2 class="cta-widget__heading">@Model.Heading</h2>
+        }
+
+        @if (!string.IsNullOrEmpty(Model.Description))
+        {
+            <p class="cta-widget__description">@Model.Description</p>
+        }
+
+        @if (Model.ShowButton
+             && !string.IsNullOrEmpty(Model.ButtonText)
+             && !string.IsNullOrEmpty(Model.ButtonUrl))
+        {
+            @if (Model.OpenInNewTab)
+            {
+                <a href="@Model.ButtonUrl"
+                   class="btn btn--@Model.Style"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    @Model.ButtonText
+                </a>
+            }
+            else
+            {
+                <a href="@Model.ButtonUrl"
+                   class="btn btn--@Model.Style">
+                    @Model.ButtonText
+                </a>
+            }
+        }
+
+    </div>
+</div>
