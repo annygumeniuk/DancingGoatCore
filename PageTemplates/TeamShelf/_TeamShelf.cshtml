@@ -1,0 +1,52 @@
+@using DancingGoat.PageTemplates
+@using DancingGoat.Models
+
+@model ComponentViewModel
+@inject TeamShelfPageTemplateService Service
+
+@{
+    var templateModel = Service.GetTemplateModel();
+}
+
+<div class="team-shelf">
+    <div class="row">
+        @foreach (var member in templateModel.TeamMembers)
+        {
+            <div class="col-md-4">
+                <a href="@member.DetailPageUrl" class="team-card">
+                    @if (!string.IsNullOrEmpty(member.ProfileImagePath))
+                    {
+                        <img src="@member.ProfileImagePath" alt="@member.FullName" class="img-responsive" />
+                    }
+                    <h3>@member.FullName</h3>
+                    <p>@member.JobTitle</p>
+                    <p>@member.ShortBio</p>
+                </a>
+            </div>
+        }
+    </div>
+
+    @if (templateModel.TotalPages > 1)
+    {
+        <ul class="pagination">
+            @if (templateModel.CurrentPage > 1)
+            {
+                <li class="PagedList-skipToPrevious">
+                    <a href="?page=@(templateModel.CurrentPage - 1)">previous</a>
+                </li>
+            }
+            @for (int p = 1; p <= templateModel.TotalPages; p++)
+            {
+                <li class="@(p == templateModel.CurrentPage ? "active" : "")">
+                    <a href="?page=@p">@p</a>
+                </li>
+            }
+            @if (templateModel.CurrentPage < templateModel.TotalPages)
+            {
+                <li class="PagedList-skipToNext">
+                    <a href="?page=@(templateModel.CurrentPage + 1)">next</a>
+                </li>
+            }
+        </ul>
+    }
+</div>

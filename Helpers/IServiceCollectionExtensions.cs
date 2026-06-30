@@ -45,12 +45,15 @@ namespace DancingGoat
             services.AddSingleton<ReferenceRepository>();
             services.AddSingleton<HomeRepository>();
             services.AddSingleton<OrderRepository>();
+            services.AddSingleton<TeamMemberRepository>();
         }
 
         private static void AddViewComponentServices(IServiceCollection services)
         {
             services.AddSingleton<ArticleWithSidebarPageTemplateService>();
             services.AddSingleton<ArticlePageTemplateService>();
+            services.AddSingleton<TeamMemberPageTemplateService>();
+            services.AddSingleton<TeamShelfPageTemplateService>();
         }
     }
 }

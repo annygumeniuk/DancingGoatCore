@@ -1,0 +1,26 @@
+@using DancingGoat.PageTemplates
+
+@model ComponentViewModel
+@inject TeamMemberPageTemplateService Service
+
+@{
+    var templateModel = Service.GetTemplateModel();
+}
+
+<div class="team-member-detail">
+    @if (!string.IsNullOrEmpty(templateModel.ProfileImagePath))
+    {
+        <img src="@templateModel.ProfileImagePath" alt="@templateModel.FullName" />
+    }
+    <h1>@templateModel.FullName</h1>
+    <p>@templateModel.JobTitle</p>
+    <p>@templateModel.ShortBio</p>
+    @if (!string.IsNullOrEmpty(templateModel.Email))
+    {
+        <a href="mailto:@templateModel.Email">@templateModel.Email</a>
+    }
+    @if (!string.IsNullOrEmpty(templateModel.LinkedinUrl))
+    {
+        <a href="@templateModel.LinkedinUrl">LinkedIn</a>
+    }
+</div>

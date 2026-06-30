@@ -92,6 +92,7 @@ namespace DancingGoat
                 kenticoServiceCollection.DisableVirtualContextSecurityForLocalhost();
             }
 
+            services.AddHttpContextAccessor();
             services.AddDancingGoatServices();
 
             services.Configure<RouteOptions>(options => options.LowercaseUrls = true);
@@ -220,6 +221,7 @@ namespace DancingGoat
         {
             PageBuilderFilters.PageTemplates.Add(new ArticlePageTemplatesFilter());
             PageBuilderFilters.PageTemplates.Add(new LandingPageTemplatesFilter());
+            PageBuilderFilters.PageTemplates.Add(new TeamPageTemplatesFilter());
         }
     }
 }
