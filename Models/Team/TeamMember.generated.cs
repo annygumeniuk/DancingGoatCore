@@ -63,6 +63,23 @@ namespace CMS.DocumentEngine.Types.DancingGoatCore
 
 
 		/// <summary>
+		/// Department.
+		/// </summary>
+		[DatabaseField]
+		public string Department
+		{
+			get
+			{
+				return ValidationHelper.GetString(GetValue("Department"), @"");
+			}
+			set
+			{
+				SetValue("Department", value);
+			}
+		}
+
+
+		/// <summary>
 		/// FullName.
 		/// </summary>
 		[DatabaseField]
@@ -211,6 +228,22 @@ namespace CMS.DocumentEngine.Types.DancingGoatCore
 				set
 				{
 					mInstance.TeamMemberID = value;
+				}
+			}
+
+
+			/// <summary>
+			/// Department.
+			/// </summary>
+			public string Department
+			{
+				get
+				{
+					return mInstance.Department;
+				}
+				set
+				{
+					mInstance.Department = value;
 				}
 			}
 

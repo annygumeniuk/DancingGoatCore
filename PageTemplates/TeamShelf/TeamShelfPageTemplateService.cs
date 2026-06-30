@@ -44,17 +44,23 @@ namespace DancingGoat.PageTemplates
         {
             var shelf = pageDataContextRetriever.Retrieve<TeamShelf>().Page;
 
+            var department = httpContextAccessor.HttpContext.Request.Query["department"].ToString();
+            
             var pageParam = httpContextAccessor.HttpContext.Request.Query["page"];
             var currentPage = int.TryParse(pageParam, out int p) ? Math.Max(p, 1) : 1;
 
-            var totalCount = teamMemberRepository.GetTeamMembersCount(shelf.NodeAliasPath);
+            var totalCount = teamMemberRepository.GetTeamMembersCount(shelf.NodeAliasPath, department);
             var totalPages = (int)Math.Ceiling(totalCount / (double)PAGE_SIZE);
-
-            var members = teamMemberRepository.GetTeamMembers(shelf.NodeAliasPath, currentPage, PAGE_SIZE);
+            
+            var departments = teamMemberRepository.GetDepartments(shelf.NodeAliasPath);
+            
+            var members = teamMemberRepository.GetTeamMembers(shelf.NodeAliasPath, currentPage, PAGE_SIZE, department);
 
             return new TeamShelfViewModel
             {
                 TeamMembers = members.Select(m => DancingGoat.Models.TeamMemberViewModel.GetViewModel(m, pageUrlRetriever, attachmentUrlRetriever)),
+                Departments = departments,
+                SelectedDepartment = department,
                 CurrentPage = currentPage,
                 TotalPages = Math.Max(totalPages, 1)
             };

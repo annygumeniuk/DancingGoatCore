@@ -7,7 +7,19 @@
 @{
     var templateModel = Service.GetTemplateModel();
 }
-
+<div class="department-filter">
+    <select onchange="var p=new URLSearchParams(window.location.search);if(this.value){p.set('department',this.value);}else{p.delete('department');}p.delete('page');window.location.href=window.location.pathname+'?'+p.toString();">
+        <option value="">All departments</option>
+        @foreach (var dept in templateModel.Departments)
+        {
+            <option value="@dept" selected="@(dept == templateModel.SelectedDepartment)">@dept</option>
+        }
+    </select>
+</div>
+@if (!templateModel.TeamMembers.Any())
+{
+    <p class="col-md-12">No team members found for the selected department.</p>
+}
 <div class="team-shelf">
     <div class="row">
         @foreach (var member in templateModel.TeamMembers)
@@ -32,19 +44,19 @@
             @if (templateModel.CurrentPage > 1)
             {
                 <li class="PagedList-skipToPrevious">
-                    <a href="?page=@(templateModel.CurrentPage - 1)">previous</a>
+                    <a href="?page=@(templateModel.CurrentPage - 1)&department=@templateModel.SelectedDepartment">previous</a>
                 </li>
             }
             @for (int p = 1; p <= templateModel.TotalPages; p++)
             {
                 <li class="@(p == templateModel.CurrentPage ? "active" : "")">
-                    <a href="?page=@p">@p</a>
+                    <a href="?page=@p&department=@templateModel.SelectedDepartment">@p</a>
                 </li>
             }
             @if (templateModel.CurrentPage < templateModel.TotalPages)
             {
                 <li class="PagedList-skipToNext">
-                    <a href="?page=@(templateModel.CurrentPage + 1)">next</a>
+                    <a href="?page=@(templateModel.CurrentPage + 1)&department=@templateModel.SelectedDepartment">next</a>
                 </li>
             }
         </ul>
